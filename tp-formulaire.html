@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire</title>
+    <link rel="stylesheet" href="tp-formulaire.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Formulaire d'inscription</h1>
+        </header>
+        <div class="message">
+            <p></p>
+        </div>
+
+        <div class="formulaire">
+            <form action="">
+                <label for="">Pseudo</label>
+                <input type="text" id="pseudo">
+                <label for="">Email</label>
+                <input type="email" id="email">
+                <label for="">Mot de passe</label>
+                <input type="password" id="password1">
+                <label for="">Confirmer le mot de passe</label>
+                <input type="password" id="password2">
+                <button type="submit" id="send">S'inscrire</button>
+                <button type="reset" id="reset">Reset</button>
+            </form>
+        </div>
+       
+    </div>
+
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        jQuery(function($){
+            const pseudo = $('#pseudo');
+            let email = $('#email') ;
+            let password1 = $('#password1');
+            let password2 = $('#password2');
+            
+            $('#send').on('click', function(e){
+                //alert($('.message p').text() );
+                e.preventDefault() ;
+                /*$('.message p').text('Inscription réussie !') ;*/
+                //alert(pseudo.val().length) ;
+                if(pseudo.val().trim().length != 0){
+
+                    $('#pseudo').css({
+                        "border":"2px solid black"
+                    });
+
+
+
+                    if(email.val().trim().length != 0){
+
+                        $('#email').css({
+                        "border":"2px solid black"
+                        });
+
+                        if(password1.val().trim().length != 0){
+
+                            $('#password1').css({
+                                "border":"2px solid black"
+                            });
+
+                            if(password2.val().trim().length != 0){
+
+                                $('#password2').css({
+                                    "border":"2px solid black"
+                                });
+
+                                if(password1.val() === password2.val()){
+                                    password1.css({
+                                        "border":"2px solid black"
+                                    });
+                                    password2.css({
+                                        "border":"2px solid black"
+                                    });
+
+                                    // 2e condition
+
+                                    if(pseudo.val().length >= 5){
+                                        //bobo au coeur
+                                        if(email.val().length >= 5){
+                                            if(password1.val().length >= 5){
+
+                                                 $('.message').css({
+                                                    'display':'block',
+                                                    'background-color':'#9efd38',
+                                                    'color':'white',
+                                                    'font-weight':'bold'
+                                                });
+                                                $('.message p').text('INSCRIPTION REUSSIE.') ;
+
+                                                $('#pseudo, #email, #password1, #password2').css({
+                                                        "border":"4px solid #9efd38"
+                                                });
+
+
+
+                                            }
+                                            else{
+                                                $('.message').css({
+                                                    'display':'block',
+                                                    'background-color':'red',
+                                                    'color':'white',
+                                                    'font-weight':'bold'
+                                                });
+
+                                                $('#password1, #password2').css({
+                                                    "border":"4px solid red"
+                                                });
+                                                $('.message p').text('Le mot de passe doit contenir au moins 5 caractères.') ;
+                                            }
+
+                                        }
+                                        else{
+                                            $('.message').css({
+                                                'display':'block',
+                                                'background-color':'red',
+                                                'color':'white',
+                                                'font-weight':'bold'
+                                            });
+
+                                            $('#email').css({
+                                                "border":"4px solid red"
+                                            });
+                                            $('.message p').text('L\'email doit contenir au moins 5 caractères.') ;
+                                        }
+                                        
+
+                                    }else{
+                                        $('.message').css({
+                                            'display':'block',
+                                            'background-color':'red',
+                                            'color':'white',
+                                            'font-weight':'bold'
+                                        });
+                                        $('.message p').text('Le pseudo doit contenir au moins 5 caractères.') ;
+                                    }
+
+                                } else {
+
+                                    $('.message').css({
+                                        'display':'block',
+                                        'background-color':'red',
+                                        'color':'white',
+                                        'font-weight':'bold'
+                                    });
+                                    $('#password1, #password2').css({
+                                        "border":"4px solid red"
+                                    });
+                                    $('.message p').text('Les mots de passe ne correspondent pas.') ;
+                                }
+                            }else{
+                                $('.message').css({
+                                    'display':'block',
+                                    'background-color':'red',
+                                    'color':'white',
+                                    'font-weight':'bold'
+
+                                });
+
+                                $('#password2').css({
+                                    "border":"4px solid red"
+                                });
+                                $('.message p').text('Veuillez confirmer votre mot de passe.') ;
+                            }
+                        } else {
+                            $('.message').css({
+                                'display':'block',
+                                'background-color':'red',
+                                'color':'white',
+                                'font-weight':'bold'
+
+                            });
+
+                            $('#password1').css({
+                                "border":"4px solid red"
+                            });
+
+                            $('.message p').text('Veuillez entrer un mot de passe.') ;
+                        }
+                    } else {
+
+                        $('.message').css({
+                            'display':'block',
+                            'background-color':'red',
+                            'color':'white',
+                            'font-weight':'bold'
+
+                        });
+
+                        $('#email').css({
+                        "border":"4px solid red"
+                        });
+
+                        $('.message p').text('Veuillez entrer une adresse email.') ;
+                    }
+
+                }
+                else{
+                   $('.message').css({
+                        'display':'block',
+                        'background-color':'red',
+                        'color':'white',
+                        'font-weight':'bold'
+
+                    });
+
+                    $('.message p').text('Veuillez entrer un pseudo.') ;
+
+                    $('#pseudo').css({
+                        "border":"4px solid red"
+                    });
+                }
+
+
+                
+            });
+
+
+            // Reinitialiser le formulaire
+            $('#reset').on('click', function(){
+                $('.message').css({
+                    'display':'none'
+                });
+
+                $('#pseudo, #email, #password1, #password2').css({
+                    "border":"2px solid black"
+                });
+            });
+           
+        });
+    </script>
+
+</body>
+</html>
